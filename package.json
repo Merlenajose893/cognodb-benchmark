@@ -1,18 +1,30 @@
 {
   "name": "cognodb-benchmark",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  
+  "description": "Graph database benchmarking framework — CognoDB vs Neo4j, Memgraph, FalkorDB, SurrealDB",
+  "main": "scripts/run-benchmark.js",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "prepare": "node scripts/prepare-pokec.js",
+    "benchmark": "node scripts/run-benchmark.js",
+    "benchmark:cognodb": "node scripts/run-benchmark.js --database=cognodb",
+    "benchmark:neo4j": "node scripts/run-benchmark.js --database=neo4j",
+    "benchmark:memgraph": "node scripts/run-benchmark.js --database=memgraph",
+    "benchmark:falkordb": "node scripts/run-benchmark.js --database=falkordb",
+    "benchmark:surrealdb": "node scripts/run-benchmark.js --database=surrealdb",
+    "analyze": "node src/reports/generate-tables.js && node src/reports/generate-charts.js",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down"
   },
-  "keywords": [],
+  "keywords": ["benchmark", "graph-database", "cognodb", "neo4j", "memgraph", "falkordb", "surrealdb"],
   "author": "",
   "license": "ISC",
-  "type": "module",
   "dependencies": {
+
+    "csv-parse": "^5.6.0",
     "dotenv": "^17.4.2",
-    "neo4j-driver": "^6.2.0"
+    "falkordb": "^6.1.1",
+    "neo4j-driver": "^6.2.0",
+    "surrealdb": "^2.0.8"
   }
 }

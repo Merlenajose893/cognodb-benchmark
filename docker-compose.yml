@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  # Memgraph — In-memory graph database (Bolt protocol, Cypher queries)
+  memgraph:
+    image: memgraph/memgraph-mage:latest
+    container_name: bench-memgraph
+    ports:
+      - "7688:7687"    # Bolt (shifted to avoid Neo4j conflicts)
+    volumes:
+      - memgraph-data:/var/lib/memgraph
+    restart: unless-stopped
+
+  # FalkorDB — Redis-based graph database (Cypher support)
+  falkordb:
+    image: falkordb/falkordb:latest
+    container_name: bench-falkordb
+    ports:
+      - "6379:6379"    # Redis protocol
+    restart: unless-stopped
+
+  # SurrealDB — Multi-model database with graph capabilities
+  surrealdb:
+    image: surrealdb/surrealdb:latest
+    container_name: bench-surrealdb
+    command: start --user root --pass root
+    ports:
+      - "8000:8000"    # HTTP/WebSocket
+    volumes:
+      - surrealdb-data:/data
+    restart: unless-stopped
+
+volumes:
+  memgraph-data:
+  surrealdb-data:

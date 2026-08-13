@@ -1,5 +1,9 @@
 node_modules/
 .env
-results/
-data/raw
 
+# Raw dataset (too large for git — download instructions in README)
+data/raw/
+
+# Generated files
+data/processed/
+results/
